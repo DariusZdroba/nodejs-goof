@@ -36,7 +36,9 @@ exports.index = function (req, res, next) {
 
 exports.loginHandler = function (req, res, next) {
   if (validator.isEmail(req.body.username)) {
-    User.find({ username: req.body.username, password: req.body.password }, function (err, users) {
+    const safeUsername = String(req.body.username)
+    const safePassword = String(req.body.password)
+    User.find({ username: { $eq: safeUsername }, password: { $eq: safePassword } }, function (err, users) {
       if (users.length > 0) {
         const redirectPage = req.body.redirectPage
         const session = req.session
